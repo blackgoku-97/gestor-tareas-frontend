@@ -2,13 +2,14 @@ import TaskList from "./components/TaskList";
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-gray-100 flex flex-col items-center p-6">
-      <h1 className="text-4xl font-bold text-blue-600 mb-6">
-        Gestor de Tareas
-      </h1>
-      <div className="w-full max-w-lg bg-white shadow-md rounded-lg p-6">
+    <div className="min-h-screen bg-gray-900 text-white">
+      <header className="p-6 border-b border-gray-700">
+        <h1 className="text-3xl font-bold">Gestor de Tareas</h1>
+      </header>
+
+      <main className="p-6">
         <TaskList />
-      </div>
+      </main>
     </div>
   );
 }

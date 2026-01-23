@@ -1,18 +1,17 @@
 # 🌐 Frontend - Gestor de Tareas
-
-Este es el **frontend** del proyecto **Gestor de Tareas**, desarrollado en **React 19 con Vite** y estilizado con **Tailwind CSS 4**.  
-Se conecta al backend en **Spring Boot** para gestionar tareas: crear, listar, editar, eliminar y marcar como completadas.
+Este es el frontend del proyecto Gestor de Tareas, desarrollado en React 19 con Vite y estilizado con Tailwind CSS 4.
+La aplicación es totalmente frontend, sin necesidad de backend, y utiliza IndexedDB (a través de la librería ) para persistir las tareas directamente en el navegador.
 
 ---
 
 ## ⚙️ Tecnologías utilizadas
-- React 19
-- Vite
-- TypeScript
-- Tailwind CSS 4
-- Axios (para consumir la API REST)
-- Node.js (22)
-- npm
+• 	React 19
+• 	Vite
+• 	TypeScript
+• 	Tailwind CSS 4
+• 	IndexedDB (persistencia local con idb)
+• 	Node.js (22)
+• 	npm
 
 ---
 
@@ -33,37 +32,39 @@ npm install
 ```bash
 npm run dev
 El servidor se iniciará en:
-http://localhost:5173
-```
+👉 http://localhost:5173
 
+```
 ---
 
-## 📡 Conexión con el backend
+## 📡 Persistencia de datos
 ```
-El frontend consume la API REST expuesta por el backend en 
-http://localhost:8080/api/tasks
-
-Opcionalmente:
-
-Puedes configurar la URL del backend en el archivo:
-src/config/api.ts
-
-Ejemplo:
-export const API_URL = "http://localhost:8080/api/tasks";
+Las tareas se almacenan en IndexedDB usando la librería idb.
+Esto significa que:
+• 	No necesitas un backend para probar la aplicación.
+• 	Cada usuario guarda sus tareas en su propio navegador.
+• 	Los datos persisten aunque cierres o recargues la página.
 ```
 
 ---
 
 ## 🧪 Pruebas en el navegador
 ```
-1. 	Inicia el backend (en la carpeta backend/ con mvn spring-boot:run).
-2. 	Inicia el frontend (en la carpeta frontend/ con npm run dev).
-3. 	Abre http://localhost:5173 en tu navegador.
-4. 	Prueba el flujo completo:
-    • 	Crear una tarea.
-    • 	Listar tareas.
-    • 	Editar tarea.
-    • 	Eliminar tarea.
+1. Inicia el frontend con npm run dev.
+2. Abre http://localhost:5173 en tu navegador.
+3. Prueba el flujo completo:
+   • Crear una tarea.
+   • Listar tareas.
+   • Editar tarea.
+   • Eliminar tarea.
+   • Marcar como completada.
+```
+
+---
+
+## 🎨 Modo oscuro
+```
+La aplicación se renderiza en modo oscuro fijo para toda la pantalla, ofreciendo una experiencia moderna y consistente.
 ```
 
 ---
@@ -72,9 +73,11 @@ export const API_URL = "http://localhost:8080/api/tasks";
 ```
 frontend/
 ├── src/
-│   ├── components/       # Componentes reutilizables
-│   ├── index.css         # Estilos globales
-│   ├── App.tsx           # Componente raíz
+│   ├── components/       # Componentes reutilizables (TaskList, etc.)
+│   ├── db.ts             # Configuración de IndexedDB con idb
+│   ├── types/Task.ts     # Definición del tipo Task
+│   ├── index.css         # Estilos globales con Tailwind
+│   ├── App.tsx           # Layout base en modo oscuro
 │   └── main.tsx          # Punto de entrada
 ├── public/
 ├── package.json
@@ -83,10 +86,27 @@ frontend/
 
 ---
 
+## 🚀 Deploy en Vercel
+```
+Puedes desplegar fácilmente el proyecto en Vercel:
+1. 	Haz fork o sube tu repo a GitHub.
+2. 	Conecta tu cuenta de Vercel con GitHub.
+3. 	Importa el proyecto y selecciona la carpeta frontend/.
+4. 	Vercel detectará automáticamente Vite + React y configurará el build.
+5. 	¡Listo! Obtendrás una URL pública para tu aplicación.
+Ejemplo de configuración de build en Vercel:
+• 	Framework Preset: Vite
+• 	Build Command: npm run build
+• 	Output Directory: dist
+```
+
+---
+
 ## 📌 Autor
 ```
-Desarrollado por Ricardo
-Ingeniero Informático freelance, especializado en backend/mobile y soluciones reproducibles.
+Desarrollado por Ricardo Pérez
+Ingeniero Informático freelance, especializado en frontend/backend/mobile,
+con enfoque en soluciones reproducibles y optimización de workflows.
 ```
 
 ---
