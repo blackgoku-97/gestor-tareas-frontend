@@ -5,13 +5,13 @@ La aplicación es totalmente frontend, sin necesidad de backend, y utiliza Index
 ---
 
 ## ⚙️ Tecnologías utilizadas
-• 	React 19
-• 	Vite
-• 	TypeScript
-• 	Tailwind CSS 4
-• 	IndexedDB (persistencia local con idb)
-• 	Node.js (22)
-• 	npm
+- 	React 19
+- 	Vite
+- 	TypeScript
+- 	Tailwind CSS 4
+- 	IndexedDB (persistencia local con idb)
+- 	Node.js (22)
+- 	npm
 
 ---
 
